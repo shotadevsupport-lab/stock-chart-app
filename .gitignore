@@ -1,0 +1,12 @@
+# Python のキャッシュ
+__pycache__/
+*.pyc
+
+# 予測の記録と集計の出力先（動かした人ごとに作られる）
+reports/
+
+# テスト・カバレッジ・型の確認のキャッシュ
+.pytest_cache/
+.coverage
+.mypy_cache/
+.ruff_cache/

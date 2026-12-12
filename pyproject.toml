@@ -1,0 +1,43 @@
+# コーディング規約の設定（ruff）。
+# 確かめ方:  ruff check .   /   書式の確認: ruff format --check .
+# GitHub に push するたびに、CI（.github/workflows/tests.yml）でも同じ確認が動く。
+
+[tool.ruff]
+target-version = "py311"
+# PEP 8 の 79 文字は、日本語の文や表示用の文字列が多いこのアプリでは改行だらけになるので、120 文字までにする
+line-length = 120
+extend-exclude = ["__pycache__"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle（PEP 8 の書き方）
+    "W",   # pycodestyle の警告（行末の空白など）
+    "F",   # pyflakes（使っていない import、定義していない名前など）
+    "I",   # isort（import の並び順）
+    "N",   # pep8-naming（名前の付け方）
+    "UP",  # pyupgrade（Python 3.11 で使える新しい書き方）
+    "B",   # flake8-bugbear（不具合のもとになりやすい書き方）
+]
+# 行の長さは ruff format（自動整形）に任せる（ruff の初期設定と同じ考え方）。
+# 自動整形で分けられずに残るのは画面に出す日本語の文やコメントで、ruff は日本語を1文字=幅2で数えるため、
+# 無理に分けるとかえって読みにくくなる
+ignore = ["E501"]
+
+[tool.ruff.lint.pep8-naming]
+# 機械学習では、特徴量の行列を大文字の X と書くのが慣習（scikit-learn の書き方に合わせる）
+extend-ignore-names = ["X", "X_*"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+# 型の確認（mypy）。確かめ方:  mypy
+# 外部のライブラリのうち型の情報を持たないもの（yfinance など）は、型を確かめずに通す
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+explicit_package_bases = true
+ignore_missing_imports = true
+# 型ヒントのない関数の中身も確かめる
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true

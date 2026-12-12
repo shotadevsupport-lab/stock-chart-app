@@ -1,0 +1,26 @@
+# GitHub に push するたびに、コーディング規約の確認（ruff）・型の確認（mypy）・テスト（tests/）を自動で動かす
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Check coding style (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Check types (mypy)
+        run: mypy
+      - name: Run tests (with coverage)
+        run: pytest --cov=src --cov-report=term
