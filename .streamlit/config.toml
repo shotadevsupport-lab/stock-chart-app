@@ -1,0 +1,32 @@
+# 株チャート予測アプリ: トレーディング端末調（紺×真鍮ゴールド）のテーマ設定。
+# 個別コンポーネントの細かな装飾は src/theme.py の global_css() で追加している。
+
+[theme]
+base = "dark"
+primaryColor = "#C9A659"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#131C2E"
+textColor = "#E8ECF4"
+borderColor = "#26314A"
+linkColor = "#C9A659"
+
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+headingFont = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+
+baseRadius = "0.375rem"
+buttonRadius = "0.375rem"
+showWidgetBorder = true
+showSidebarBorder = true
+
+dataframeBorderColor = "#26314A"
+dataframeHeaderBackgroundColor = "#1A2540"
+
+metricValueFontWeight = 600
+
+# ネイティブチャート(st.line_chart / st.bar_chart)の既定配色。
+# テクニカル系=teal、AI系=gold、上昇/買い=青、下落/売り=赤の順で src/theme.py と対応させている。
+chartCategoricalColors = ["#5FA8A0", "#9FCFC9", "#C9A659", "#E3CE96", "#3E82FA", "#E4483F"]
+
+[theme.sidebar]
+backgroundColor = "#080D18"
